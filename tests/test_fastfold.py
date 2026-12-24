@@ -28,7 +28,7 @@ def corpus(n, classes, seed=0):
 def pair(request, tmp_path_factory):
     d = tmp_path_factory.mktemp("m")
     classes = 5
-    (d / "train.txt").write_text("\n".join(f"__label__{c} {t}" for c, t in corpus(1500, classes)), encoding="utf8", newline="\n")
+    (d / "train.txt").write_bytes(("\n".join(f"__label__{c} {t}" for c, t in corpus(1500, classes))).encode())
     ref = fasttext.train_supervised(str(d / "train.txt"), dim=16, epoch=3, thread=1, verbose=0, **request.param)
     ref.save_model(str(d / "m.bin"))
     info = fastfold.fold(d / "m.bin", d / "m.ffold")
@@ -84,7 +84,7 @@ def test_threshold_uses_the_raw_probability(pair):
 
 
 def train(d, lines, **kw):
-    (d / "t.txt").write_text("\n".join(lines), encoding="utf8", newline="\n")
+    (d / "t.txt").write_bytes(("\n".join(lines)).encode())
     ref = fasttext.train_supervised(str(d / "t.txt"), dim=16, epoch=3, thread=1, verbose=0, **kw)
     ref.save_model(str(d / "x.bin"))
     return ref
@@ -175,7 +175,7 @@ def test_damaged_files_are_errors(pair):
 
 
 def test_refuses_models_it_cannot_help(tmp_path):
-    (tmp_path / "t.txt").write_text("\n".join(f"__label__{c} {t}" for c, t in corpus(400, 12)), encoding="utf8", newline="\n")
+    (tmp_path / "t.txt").write_bytes(("\n".join(f"__label__{c} {t}" for c, t in corpus(400, 12))).encode())
     for kw, why in ((dict(dim=8), "no gain"), (dict(dim=16, loss="hs"), "hierarchical")):
         fasttext.train_supervised(str(tmp_path / "t.txt"), epoch=1, thread=1, verbose=0, **kw).save_model(str(tmp_path / "m.bin"))
         with pytest.raises(ValueError, match=why):
