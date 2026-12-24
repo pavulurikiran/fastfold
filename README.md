@@ -9,8 +9,7 @@ has a 100-number vector. But the model is linear: `output x average(vectors)` eq
 once, ahead of time, and stores only the class scores of each feature. A yes/no classifier needs 1 number per feature instead of 100.
 
 ```bash
-# not on PyPI yet: this builds it from source and needs Rust (https://rustup.rs)
-pip install "fastfold[verify] @ git+https://github.com/pavulurikiran/fastfold"
+pip install fastfold            # or "fastfold[verify]" for the verify command
 
 fastfold fold model.bin model.ffold
 fastfold predict model.ffold < docs.jsonl > labelled.jsonl
