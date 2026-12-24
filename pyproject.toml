@@ -1,0 +1,28 @@
+[build-system]
+requires = ["maturin>=1.9.3,<2"]
+build-backend = "maturin"
+
+[project]
+name = "fastfold"
+version = "0.1.0"
+description = "Fold a fastText classifier into per-feature class scores: same labels, 14-31x smaller file"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Pavuluri Kiran" }]
+keywords = ["fasttext", "text-classification", "model-compression", "data-filtering", "llm", "training-data"]
+requires-python = ">=3.9"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+verify = ["fasttext-wheel"]
+
+[project.urls]
+Repository = "https://github.com/pavulurikiran/fastfold"
+Issues = "https://github.com/pavulurikiran/fastfold/issues"
+
+[project.scripts]
+fastfold = "fastfold.__main__:main"
+
+[tool.maturin]
+python-source = "python"
+module-name = "fastfold._fastfold"
